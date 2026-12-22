@@ -1,56 +1,170 @@
-# Welcome to your Expo app 👋
+# Plannerly
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Plan together, travel better. ✈️
 
-## Get started
+Plannerly is a collaborative travel planning web application designed to help groups organize trips in one shared workspace. It brings itineraries, expenses, destinations, preparation tasks, and group decisions together so travelers can plan and coordinate more easily.
 
-1. Install dependencies
+<p align="center">
+  <img src="assets/images/plannerly_wordmark.png" alt="Plannerly" width="320" />
+</p>
+
+<p align="center">
+  <a href="https://plannerly-eight.vercel.app">Live Application</a> •
+  <a href="https://plannerly-eight.vercel.app/download">Installation Guide</a>
+</p>
+
+---
+
+## Screenshots
+
+Screenshots below should be captured from the actual deployed Plannerly application.
+
+### Trips Dashboard
+![Plannerly Trips Dashboard](docs/screenshots/trips-dashboard.png)
+
+### Calendar and Itinerary
+![Plannerly Calendar](docs/screenshots/calendar.png)
+
+### Budget Management
+![Plannerly Budget](docs/screenshots/budget.png)
+
+### Maps and Saved Places
+![Plannerly Maps](docs/screenshots/maps.png)
+
+### Checklist and Packing
+![Plannerly Checklist](docs/screenshots/checklist.png)
+
+### Polls and Group Decisions
+![Plannerly Polls](docs/screenshots/polls.png)
+
+### Profile and Trip Archive
+![Plannerly Profile](docs/screenshots/profile.png)
+
+---
+
+## Features
+
+- **Account Management** – Register, log in, authenticate with Google, and manage account information.
+- **Trip Management** – Create trips, manage trip details, invite members, and collaborate through shared trip workspaces.
+- **Calendar and Itinerary** – Organize activities by date, time, and location.
+- **Budget Management** – Track expenses, payments, member balances, reimbursements, and group contributions.
+- **Maps and Saved Places** – Search locations and save destinations to a shared trip map.
+- **Trip Checklist** – Organize preparation tasks, assign responsibilities, and track packing progress.
+- **Interactive Polls** – Create ranked-choice, budget-threshold, and swipe-based polls for group decisions.
+- **Contextual Comments** – Discuss trips, activities, expenses, saved places, checklist items, and polls.
+- **Profile and Trip Archive** – Manage profile information, view travel statistics, and access completed trips.
+- **Role-Based Collaboration** – Support Admin, Editor, and Viewer permissions.
+- **Responsive Interface** – Adapt the interface for desktop and mobile screens.
+- **Dark Mode** – Switch between light and dark appearances.
+- **Progressive Web App (PWA)** – Install Plannerly on supported devices through the browser.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React Native, Expo |
+| Navigation | Expo Router |
+| Language | TypeScript |
+| Backend and Database | Supabase, PostgreSQL |
+| Authentication | Supabase Auth, Google Sign-In |
+| Maps | Leaflet, OpenStreetMap |
+| Web Deployment | Vercel |
+| Version Control | Git, GitHub |
+
+## Getting Started
+
+### Prerequisites
+
+Make sure the following are installed:
+
+- Node.js and npm
+- Git
+- A code editor such as Visual Studio Code
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/calistoe/plannerly.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd plannerly
+   ```
+
+3. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+4. Configure the required environment variables using your own Supabase and authentication configuration. Refer to the environment variable names used by the application. Do not commit your `.env` or `.env.local` files.
+
+5. Start the development server:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+6. To run the web version:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   ```bash
+   npx expo start --web
+   ```
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Deployment
 
-## Get a fresh project
+Plannerly's web application is deployed through Vercel.
 
-When you're ready, run:
+- **Application:** https://plannerly-eight.vercel.app
+- **Installation page:** https://plannerly-eight.vercel.app/download
 
-```bash
-npm run reset-project
+The application can be accessed through a supported web browser. Mobile users can also add it to their home screen where supported.
+
+## Project Structure
+
+```text
+plannerly/
+├── assets/
+│   ├── images/
+│   └── sounds/
+├── public/
+│   └── icons/
+├── scripts/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   ├── (tabs)/
+│   │   ├── auth/
+│   │   └── trip/
+│   ├── components/
+│   ├── contexts/
+│   └── lib/
+├── app.json
+├── eas.json
+├── package.json
+├── vercel.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Notes
 
-### Other setup steps
+- An active internet connection is required for the application's shared features and backend services.
+- Map search and map content depend on external OpenStreetMap-based services.
+- Promotional codes and travel offers are manually entered and are not independently verified by Plannerly.
+- The project is a web-based application with PWA installation support, not an App Store or Google Play Store release.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Security
 
-## Learn more
+- Never commit environment files, private API keys, database credentials, or service-role keys.
+- Keep backend access protected through appropriate authentication and database access policies.
+- Use your own environment configuration when running the project locally.
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+<p align="center">
+  **Plannerly — Plan together, travel better.**
+</p>
