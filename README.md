@@ -166,5 +166,5 @@ plannerly/
 ---
 
 <p align="center">
-  **Plannerly — Plan together, travel better.**
+  Plannerly — Plan together, travel better.
 </p>
