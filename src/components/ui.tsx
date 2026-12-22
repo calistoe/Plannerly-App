@@ -1,3 +1,4 @@
+import { ThemeView, ThemeText, ThemePressable, ThemeScrollView, ThemeTextInput, ThemeLinearGradient } from "@/components/ThemedPrimitives";
 import React from 'react';
 import {
   View, Text, TextInput, Pressable, Modal as RNModal, ScrollView,
@@ -11,31 +12,31 @@ import { colors, fonts, radius } from '@/constants/theme';
 /* ---------- Screen: gradient background + scroll + safe area ---------- */
 export function Screen({ children }: { children: React.ReactNode }) {
   return (
-    <LinearGradient colors={[colors.deep, colors.sky, colors.mist]} style={{ flex: 1 }}>
+    <ThemeLinearGradient colors={[colors.deep, colors.sky, colors.mist]} style={{ flex: 1 }}>
       <SafeAreaView style={{ flex: 1 }}>
-        <ScrollView contentContainerStyle={s.screenContent} showsVerticalScrollIndicator={false}>
-          <View style={s.screenInner}>{children}</View>
-        </ScrollView>
+        <ThemeScrollView contentContainerStyle={s.screenContent} showsVerticalScrollIndicator={false}>
+          <ThemeView style={s.screenInner}>{children}</ThemeView>
+        </ThemeScrollView>
       </SafeAreaView>
-    </LinearGradient>
+    </ThemeLinearGradient>
   );
 }
 
 /* ---------- Text helpers ---------- */
 export const Title = ({ children, light }: { children: React.ReactNode; light?: boolean }) => (
-  <Text style={[s.title, light && { color: colors.white }]}>{children}</Text>
+  <ThemeText style={[s.title, light && { color: colors.white }]}>{children}</ThemeText>
 );
 export const Muted = ({ children }: { children: React.ReactNode }) => (
-  <Text style={s.muted}>{children}</Text>
+  <ThemeText style={s.muted}>{children}</ThemeText>
 );
 
 /* ---------- GlassCard ---------- */
 export function GlassCard({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
   return (
-    <View style={[s.card, style]}>
+    <ThemeView style={[s.card, style]}>
       <BlurView intensity={30} tint="light" style={StyleSheet.absoluteFill} />
       {children}
-    </View>
+    </ThemeView>
   );
 }
 
@@ -47,7 +48,7 @@ export function Button({
   disabled?: boolean; style?: ViewStyle;
 }) {
   return (
-    <Pressable
+    <ThemePressable
       accessibilityRole="button"
       onPress={onPress}
       disabled={disabled}
@@ -59,18 +60,18 @@ export function Button({
         style,
       ]}
     >
-      <Text style={[s.btnText, variant === 'ghost' && { color: colors.deep }]}>{title}</Text>
-    </Pressable>
+      <ThemeText style={[s.btnText, variant === 'ghost' && { color: colors.deep }]}>{title}</ThemeText>
+    </ThemePressable>
   );
 }
 
 /* ---------- Input ---------- */
 export function Input({ label, ...rest }: { label?: string } & TextInputProps) {
   return (
-    <View style={{ marginBottom: 12 }}>
-      {label ? <Text style={s.label}>{label}</Text> : null}
-      <TextInput placeholderTextColor={colors.mute} {...rest} style={[s.input, rest.style]} />
-    </View>
+    <ThemeView style={{ marginBottom: 12 }}>
+      {label ? <ThemeText style={s.label}>{label}</ThemeText> : null}
+      <ThemeTextInput placeholderTextColor={colors.mute} {...rest} style={[s.input, rest.style]} />
+    </ThemeView>
   );
 }
 
@@ -80,19 +81,19 @@ export function Modal({
 }: { visible: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
   return (
     <RNModal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <View style={s.backdrop}>
+      <ThemeView style={s.backdrop}>
         <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" />
-        <View style={s.sheet}>
-          <View style={s.sheetHead}>
-            <Text style={s.sheetTitle}>{title}</Text>
-            <Pressable onPress={onClose} accessibilityLabel="Close">
-              <Text style={{ fontSize: 22, color: colors.deep }}>✕</Text>
-            </Pressable>
-          </View>
-          <ScrollView keyboardShouldPersistTaps="handled">{children}</ScrollView>
-        </View>
-      </View>
+        <ThemePressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" />
+        <ThemeView style={s.sheet}>
+          <ThemeView style={s.sheetHead}>
+            <ThemeText style={s.sheetTitle}>{title}</ThemeText>
+            <ThemePressable onPress={onClose} accessibilityLabel="Close">
+              <ThemeText style={{ fontSize: 22, color: colors.deep }}>✕</ThemeText>
+            </ThemePressable>
+          </ThemeView>
+          <ThemeScrollView keyboardShouldPersistTaps="handled">{children}</ThemeScrollView>
+        </ThemeView>
+      </ThemeView>
     </RNModal>
   );
 }
@@ -106,9 +107,9 @@ export function Avatar({ name, url, size = 40 }: Person & { size?: number }) {
   return url ? (
     <Image source={{ uri: url }} style={[s.avatar, box]} />
   ) : (
-    <View style={[s.avatar, s.avatarFallback, box]}>
-      <Text style={{ color: colors.white, fontFamily: fonts.semi, fontSize: size * 0.38 }}>{initials}</Text>
-    </View>
+    <ThemeView style={[s.avatar, s.avatarFallback, box]}>
+      <ThemeText style={{ color: colors.white, fontFamily: fonts.semi, fontSize: size * 0.38 }}>{initials}</ThemeText>
+    </ThemeView>
   );
 }
 
@@ -116,18 +117,18 @@ export function AvatarStack({ people, max = 2, size = 40 }: { people: Person[]; 
   const shown = people.slice(0, max);
   const extra = people.length - shown.length;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+    <ThemeView style={{ flexDirection: 'row', alignItems: 'center' }}>
       {shown.map((p, i) => (
-        <View key={i} style={{ marginLeft: i ? -12 : 0 }}>
+        <ThemeView key={i} style={{ marginLeft: i ? -12 : 0 }}>
           <Avatar {...p} size={size} />
-        </View>
+        </ThemeView>
       ))}
       {extra > 0 && (
-        <View style={[s.more, { width: size, height: size, borderRadius: size / 2 }]}>
-          <Text style={{ fontFamily: fonts.medium, color: colors.ink }}>+{extra}</Text>
-        </View>
+        <ThemeView style={[s.more, { width: size, height: size, borderRadius: size / 2 }]}>
+          <ThemeText style={{ fontFamily: fonts.medium, color: colors.ink }}>+{extra}</ThemeText>
+        </ThemeView>
       )}
-    </View>
+    </ThemeView>
   );
 }
 
