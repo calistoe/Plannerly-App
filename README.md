@@ -1,170 +1,286 @@
 # Plannerly
 
-### Plan together, travel better. ✈️
+<p align="center">
+  <img src="assets/images/plannerly_wordmark.png" alt="Plannerly" width="420" />
+</p>
 
-Plannerly is a collaborative travel planning web application designed to help groups organize trips in one shared workspace. It brings itineraries, expenses, destinations, preparation tasks, and group decisions together so travelers can plan and coordinate more easily.
+<h3 align="center">Plan trips together. Stay organized. Travel better.</h3>
 
 <p align="center">
-  <img src="assets/images/plannerly_wordmark.png" alt="Plannerly" width="320" />
+  A collaborative travel planning application that brings itineraries, budgeting, maps, checklists, and group decisions together in one shared workspace.
 </p>
 
 <p align="center">
-  <a href="https://plannerly-eight.vercel.app">Live Application</a> •
-  <a href="https://plannerly-eight.vercel.app/download">Installation Guide</a>
+  <a href="https://plannerly-eight.vercel.app/">Live Application</a> •
+  <a href="https://plannerly-eight.vercel.app/download">Install Plannerly</a> •
+  <a href="https://github.com/calistoe/plannerly">GitHub Repository</a>
 </p>
 
 ---
 
+## Overview
+
+Plannerly is a collaborative travel planning application designed to simplify how groups organize and manage their trips.
+
+Instead of using separate applications for itineraries, expenses, maps, tasks, and group decisions, Plannerly provides a centralized workspace where trip members can plan together and keep important travel information organized.
+
+The application supports mobile and desktop experiences, with shared trip information and role-based access for members.
+
 ## Screenshots
 
-Screenshots below should be captured from the actual deployed Plannerly application.
+### Authentication
 
-### Trips Dashboard
+**Login**
+
+![Plannerly Login](docs/screenshots/login.png)
+
+**Sign Up**
+
+![Plannerly Sign Up](docs/screenshots/signup.png)
+
+### Trip Management
+
+**Trips Dashboard**
+
 ![Plannerly Trips Dashboard](docs/screenshots/trips-dashboard.png)
 
-### Calendar and Itinerary
-![Plannerly Calendar](docs/screenshots/calendar.png)
+### Trip Planning and Organization
 
-### Budget Management
+**Calendar and Itinerary**
+
+![Plannerly Calendar and Itinerary](docs/screenshots/calendar-itinerary.png)
+
+**Budget Management**
+
 ![Plannerly Budget](docs/screenshots/budget.png)
 
-### Maps and Saved Places
+**Interactive Maps**
+
 ![Plannerly Maps](docs/screenshots/maps.png)
 
-### Checklist and Packing
+**Shared Checklist**
+
 ![Plannerly Checklist](docs/screenshots/checklist.png)
 
-### Polls and Group Decisions
+**Group Polls**
+
 ![Plannerly Polls](docs/screenshots/polls.png)
 
-### Profile and Trip Archive
+### User Profile
+
 ![Plannerly Profile](docs/screenshots/profile.png)
+
+### Desktop Experience
+
+**Expanded Sidebar**
+
+![Plannerly Expanded Desktop Sidebar](docs/screenshots/desktop-sidebar-expanded.png)
+
+**Collapsed Sidebar**
+
+![Plannerly Collapsed Desktop Sidebar](docs/screenshots/desktop-sidebar-collapsed.png)
 
 ---
 
 ## Features
 
-- **Account Management** – Register, log in, authenticate with Google, and manage account information.
-- **Trip Management** – Create trips, manage trip details, invite members, and collaborate through shared trip workspaces.
-- **Calendar and Itinerary** – Organize activities by date, time, and location.
-- **Budget Management** – Track expenses, payments, member balances, reimbursements, and group contributions.
-- **Maps and Saved Places** – Search locations and save destinations to a shared trip map.
-- **Trip Checklist** – Organize preparation tasks, assign responsibilities, and track packing progress.
-- **Interactive Polls** – Create ranked-choice, budget-threshold, and swipe-based polls for group decisions.
-- **Contextual Comments** – Discuss trips, activities, expenses, saved places, checklist items, and polls.
-- **Profile and Trip Archive** – Manage profile information, view travel statistics, and access completed trips.
-- **Role-Based Collaboration** – Support Admin, Editor, and Viewer permissions.
-- **Responsive Interface** – Adapt the interface for desktop and mobile screens.
-- **Dark Mode** – Switch between light and dark appearances.
-- **Progressive Web App (PWA)** – Install Plannerly on supported devices through the browser.
+### 1. Authentication and User Accounts
+- User registration and login.
+- Email-based authentication.
+- Google authentication.
+- Profile management.
+
+### 2. Trip Management
+- Create, view, and manage trips.
+- Manage trip details and members.
+- Invite members using invitation codes.
+- Assign administrator, editor, and viewer roles.
+- Switch between active trips.
+
+### 3. Calendar and Itinerary
+- Organize trip activities through a shared calendar.
+- Schedule and manage itinerary activities.
+- Keep trip schedules accessible to members.
+
+### 4. Budget Management
+- Record and track trip expenses.
+- Manage expense payers and participant splits.
+- Track repayments.
+- Manage shared group funds.
+- Monitor trip spending.
+
+### 5. Maps and Saved Locations
+- Explore destinations through interactive maps.
+- Save important trip locations.
+- Use OpenStreetMap-based mapping.
+
+### 6. Shared Checklist
+- Create and organize trip tasks.
+- Claim or assign checklist items.
+- Track task completion.
+- Monitor packing readiness.
+
+### 7. Group Polls
+- Create polls for group decisions.
+- Compare travel options.
+- Support ranked, budget-based, and swipe-style voting.
+
+### 8. Collaboration
+- Add comments to trips and related planning items.
+- Collaborate on activities, expenses, polls, checklists, and saved places.
+- Share trip information with other members.
+- Apply role-based permissions.
+
+### 9. Profile and Personalization
+- View completed trips.
+- Track unique destinations.
+- Edit profile information.
+- Switch between light and dark themes.
+
+### 10. Responsive Experience
+- Mobile-friendly navigation.
+- Desktop sidebar with expanded and collapsed layouts.
+- Progressive Web App installation support on compatible devices.
+
+---
 
 ## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Frontend | React Native, Expo |
-| Navigation | Expo Router |
+| Framework | Expo SDK 58 |
+| Frontend | React Native |
 | Language | TypeScript |
-| Backend and Database | Supabase, PostgreSQL |
-| Authentication | Supabase Auth, Google Sign-In |
+| Navigation | Expo Router |
+| Backend | Supabase |
+| Database | PostgreSQL |
+| Authentication | Supabase Auth |
 | Maps | Leaflet, OpenStreetMap |
-| Web Deployment | Vercel |
+| Hosting and Deployment | Vercel |
 | Version Control | Git, GitHub |
+| Development Environment | Visual Studio Code |
+
+---
+
+## Application Architecture
+
+Plannerly uses Expo and React Native to build its application interface, with Expo Router managing application navigation.
+
+Supabase provides the backend infrastructure, including authentication and PostgreSQL database services. Row Level Security (RLS) policies help enforce access restrictions based on trip membership and assigned roles.
+
+The web version is generated through Expo's web export and deployed using Vercel.
+
+---
 
 ## Getting Started
 
 ### Prerequisites
 
-Make sure the following are installed:
+Before running the project locally, make sure you have:
 
-- Node.js and npm
-- Git
-- A code editor such as Visual Studio Code
+- Node.js and npm installed.
+- Git installed.
+- A Supabase account and project.
+- A code editor such as Visual Studio Code.
 
-### Installation
+### 1. Clone the Repository
 
-1. Clone the repository:
+```bash
+git clone https://github.com/calistoe/plannerly.git
+cd plannerly
+```
 
-   ```bash
-   git clone https://github.com/calistoe/plannerly.git
-   ```
+### 2. Install Dependencies
 
-2. Navigate to the project directory:
+```bash
+npm install
+```
 
-   ```bash
-   cd plannerly
-   ```
+### 3. Configure Environment Variables
 
-3. Install dependencies:
+Create a `.env.local` file in the project root directory.
 
-   ```bash
-   npm install
-   ```
+Add the following variables:
 
-4. Configure the required environment variables using your own Supabase and authentication configuration. Refer to the environment variable names used by the application. Do not commit your `.env` or `.env.local` files.
+```env
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_project_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-5. Start the development server:
+Replace the placeholder values with the corresponding credentials from your Supabase project.
 
-   ```bash
-   npx expo start
-   ```
+**Important:** Never commit `.env`, `.env.local`, service role keys, or other private credentials to GitHub.
 
-6. To run the web version:
+### 4. Run the Development Server
 
-   ```bash
-   npx expo start --web
-   ```
+```bash
+npx expo start
+```
+
+To run the web application:
+
+```bash
+npx expo start --web
+```
+
+### 5. Build the Web Application
+
+```bash
+npx expo export --platform web
+```
+
+The generated web files will be placed in the `dist` directory.
+
+---
 
 ## Deployment
 
 Plannerly's web application is deployed through Vercel.
 
-- **Application:** https://plannerly-eight.vercel.app
-- **Installation page:** https://plannerly-eight.vercel.app/download
+**Production URL:** https://plannerly-eight.vercel.app/
 
-The application can be accessed through a supported web browser. Mobile users can also add it to their home screen where supported.
+To generate and deploy an updated web build:
 
-## Project Structure
-
-```text
-plannerly/
-├── assets/
-│   ├── images/
-│   └── sounds/
-├── public/
-│   └── icons/
-├── scripts/
-├── src/
-│   ├── app/
-│   │   ├── (auth)/
-│   │   ├── (tabs)/
-│   │   ├── auth/
-│   │   └── trip/
-│   ├── components/
-│   ├── contexts/
-│   └── lib/
-├── app.json
-├── eas.json
-├── package.json
-├── vercel.json
-└── README.md
+```bash
+npx expo export --platform web
+node scripts/configure-pwa.cjs
+vercel --prod
 ```
-
-## Notes
-
-- An active internet connection is required for the application's shared features and backend services.
-- Map search and map content depend on external OpenStreetMap-based services.
-- Promotional codes and travel offers are manually entered and are not independently verified by Plannerly.
-- The project is a web-based application with PWA installation support, not an App Store or Google Play Store release.
-
-## Security
-
-- Never commit environment files, private API keys, database credentials, or service-role keys.
-- Keep backend access protected through appropriate authentication and database access policies.
-- Use your own environment configuration when running the project locally.
 
 ---
 
-<p align="center">
-  Plannerly — Plan together, travel better.
-</p>
+## Security
+
+Plannerly uses Supabase authentication and database access policies to protect application data.
+
+- Supabase Auth manages user authentication.
+- Row Level Security policies control database access.
+- Trip roles determine member permissions.
+- Environment variables are excluded from version control.
+- Sensitive service credentials should never be exposed in client-side code.
+
+---
+
+## Future Improvements
+
+Potential enhancements for future development include:
+
+- Offline trip access and synchronization.
+- Push notifications and trip reminders.
+- Enhanced destination discovery.
+- Additional mapping and navigation capabilities.
+- Further usability testing and performance improvements.
+
+---
+
+## Project Information
+
+**Project:** Plannerly  
+**Category:** Collaborative Travel Planning Application  
+**Platform:** Mobile and Web  
+**Deployment:** Vercel  
+**Backend:** Supabase  
+
+**Live Application:** https://plannerly-eight.vercel.app/  
+**GitHub Repository:** https://github.com/calistoe/plannerly
+
